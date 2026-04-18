@@ -1,0 +1,4 @@
+{
+    "cortex-debug.openocdPath": "${userHome}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.openocd.linux64_2.4.300.202509300731/tools/bin/openocd",
+    "cortex-debug.gdbPath": "${userHome}/.local/share/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb"
+}

@@ -1,0 +1,49 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: configure Debug",
+            "type": "shell",
+            "command": "cmake --preset Debug",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: configure Release",
+            "type": "shell",
+            "command": "cmake --preset Release",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Debug",
+            "type": "shell",
+            "command": "cmake --build build/Debug -j$(nproc)",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Build Release",
+            "type": "shell",
+            "command": "cmake --build build/Release -j$(nproc)",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Clean Debug",
+            "type": "shell",
+            "command": "cmake --build build/Debug --target clean",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash",
+            "type": "shell",
+            "command": "cmake --build build/Debug --target flash",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "problemMatcher": []
+        }
+    ]
+}

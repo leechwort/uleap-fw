@@ -91,6 +91,52 @@ STM32_Programmer_CLI -c port=SWD -w build/Debug/firmware.elf -rst
 
 STM32H533 flash base address is `0x08000000`.
 
+## Debug in VS Code
+
+The repo ships `.vscode/` with `launch.json`, `tasks.json`, `settings.json`, and
+a list of recommended extensions.
+
+Install the recommended extensions (VS Code will prompt on first open; or open
+the Extensions view and accept **"Show Recommended Extensions"**):
+
+- **Cortex-Debug** (`marus25.cortex-debug`) — ARM debugger frontend
+- **C/C++** (`ms-vscode.cpptools`)
+- **CMake Tools** (`ms-vscode.cmake-tools`)
+
+Debugging uses OpenOCD + ST-LINK and the GDB/OpenOCD binaries that ship with
+STM32CubeIDE. The paths in `.vscode/settings.json` are versioned (they point to
+specific CubeIDE plugin directories) — if you update STM32CubeIDE or install it
+to a different location, adjust these two keys:
+
+- `cortex-debug.openocdPath`
+- `cortex-debug.gdbPath`
+
+Do the same for the `searchDir` array in `.vscode/launch.json` if the
+`com.st.stm32cube.ide.mcu.debug.openocd_*` plugin version changes.
+
+To debug: connect the ST-LINK, press **F5** (or pick **"Debug (OpenOCD +
+ST-LINK)"** from the Run & Debug panel). The task chain will:
+
+1. Run the `Build Debug` task (incremental build).
+2. Launch OpenOCD as a GDB server.
+3. Flash `firmware.elf` and halt at `main`.
+
+The `Attach (OpenOCD + ST-LINK)` configuration attaches without flashing —
+useful when the firmware is already running on the target.
+
+### Available VS Code tasks
+
+Run via **Terminal → Run Task…** or `Ctrl+Shift+B` for the default build:
+
+| Task | What it does |
+|------|--------------|
+| `CMake: configure Debug` | Initial CMake configure for the Debug preset |
+| `CMake: configure Release` | Same for Release preset |
+| `Build Debug` *(default)* | Build the Debug preset |
+| `Build Release` | Build the Release preset |
+| `Clean Debug` | Remove build artifacts (keeps cache) |
+| `Flash` | Build + flash via `STM32_Programmer_CLI` |
+
 ## Project layout
 
 ```

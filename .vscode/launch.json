@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug (OpenOCD + ST-LINK)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}/fw",
+            "executable": "${workspaceFolder}/fw/build/Debug/firmware.elf",
+            "preLaunchTask": "Build Debug",
+            "device": "STM32H533CEUx",
+            "interface": "swd",
+            "runToEntryPoint": "main",
+            "searchDir": [
+                "${userHome}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.debug.openocd_2.3.200.202510310951/resources/openocd/st_scripts"
+            ],
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32h5x.cfg"
+            ],
+            "rtos": "FreeRTOS",
+            "showDevDebugOutput": "none"
+        },
+        {
+            "name": "Attach (OpenOCD + ST-LINK)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}/fw",
+            "executable": "${workspaceFolder}/fw/build/Debug/firmware.elf",
+            "device": "STM32H533CEUx",
+            "interface": "swd",
+            "searchDir": [
+                "${userHome}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.debug.openocd_2.3.200.202510310951/resources/openocd/st_scripts"
+            ],
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32h5x.cfg"
+            ],
+            "rtos": "FreeRTOS"
+        }
+    ]
+}
