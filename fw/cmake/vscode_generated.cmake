@@ -1,0 +1,126 @@
+# Enable compile command to ease indexing with e.g. clangd
+set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
+
+# Compiler options
+target_compile_options(${BUILD_UNIT_0_NAME} PRIVATE
+    $<$<COMPILE_LANGUAGE:C>: ${CUBE_CMAKE_C_FLAGS}>
+    $<$<COMPILE_LANGUAGE:CXX>: ${CUBE_CMAKE_CXX_FLAGS}>
+    $<$<COMPILE_LANGUAGE:ASM>: ${CUBE_CMAKE_ASM_FLAGS}>
+)
+
+# Linker options
+target_link_options(${BUILD_UNIT_0_NAME} PRIVATE ${CUBE_CMAKE_EXE_LINKER_FLAGS})
+
+# Add sources to executable/library
+target_sources(${BUILD_UNIT_0_NAME} PRIVATE
+    "Core/Src/app_freertos.c"
+    "Core/Src/effects.c"
+    "Core/Src/i2s_audio.c"
+    "Core/Src/main.c"
+    "Core/Src/sequencer.cpp"
+    "Core/Src/stm32h5xx_hal_msp.c"
+    "Core/Src/stm32h5xx_hal_timebase_tim.c"
+    "Core/Src/stm32h5xx_it.c"
+    "Core/Src/synth_core.c"
+    "Core/Src/syscalls.c"
+    "Core/Src/sysmem.c"
+    "Core/Src/system_stm32h5xx.c"
+    "Core/Src/utils.c"
+    "Core/Startup/startup_stm32h533ceux.s"
+    "Core/ThreadSafe/newlib_lock_glue.c"
+    "Drivers/CMSIS/DSP/Source/CommonTables/arm_common_tables.c"
+    "Drivers/CMSIS/DSP/Source/CommonTables/arm_const_structs.c"
+    "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_atan2_f32.c"
+    "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_cos_f32.c"
+    "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sin_f32.c"
+    "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sqrt_q31.c"
+    "Drivers/LEAF/leaf/Externals/d_fft_mayer.c"
+    "Drivers/LEAF/leaf/Src/leaf-analysis.c"
+    "Drivers/LEAF/leaf/Src/leaf-delay.c"
+    "Drivers/LEAF/leaf/Src/leaf-distortion.c"
+    "Drivers/LEAF/leaf/Src/leaf-dynamics.c"
+    "Drivers/LEAF/leaf/Src/leaf-effects.c"
+    "Drivers/LEAF/leaf/Src/leaf-electrical.c"
+    "Drivers/LEAF/leaf/Src/leaf-envelopes.c"
+    "Drivers/LEAF/leaf/Src/leaf-filters.c"
+    "Drivers/LEAF/leaf/Src/leaf-instruments.c"
+    "Drivers/LEAF/leaf/Src/leaf-math.c"
+    "Drivers/LEAF/leaf/Src/leaf-mempool.c"
+    "Drivers/LEAF/leaf/Src/leaf-midi.c"
+    "Drivers/LEAF/leaf/Src/leaf-oscillators.c"
+    "Drivers/LEAF/leaf/Src/leaf-physical.c"
+    "Drivers/LEAF/leaf/Src/leaf-reverb.c"
+    "Drivers/LEAF/leaf/Src/leaf-sampling.c"
+    "Drivers/LEAF/leaf/Src/leaf-tables.c"
+    "Drivers/LEAF/leaf/Src/leaf-vocal.c"
+    "Drivers/LEAF/leaf/Src/leaf.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_cortex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_exti.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_gpio.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_icache.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim_ex.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_xspi.c"
+    "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_ll_dlyb.c"
+    "Middlewares/Third_Party/gingoduino/src/GingoNote.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoInterval.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoChord.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoScale.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoField.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoDuration.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoTempo.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoTimeSig.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoEvent.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoSequence.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoProgression.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoTree.cpp"
+    "Middlewares/Third_Party/gingoduino/src/GingoFretboard.cpp"
+    "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/croutine.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/list.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/port.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_1.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/queue.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/tasks.c"
+    "Middlewares/Third_Party/FreeRTOS/Source/timers.c"
+)
+
+target_include_directories(${BUILD_UNIT_0_NAME} PRIVATE
+    "Core/Inc"
+    "Drivers/CMSIS/DSP/Include"
+    "Drivers/CMSIS/DSP/PrivateInclude"
+    "Drivers/LEAF/leaf/Inc"
+    "Drivers/LEAF/leaf"
+    "Drivers/LEAF"
+    "Drivers/STM32H5xx_HAL_Driver/Inc"
+    "Drivers/STM32H5xx_HAL_Driver/Inc/Legacy"
+    "Drivers/CMSIS/Device/ST/STM32H5xx/Include"
+    "Drivers/CMSIS/Include"
+    "Middlewares/Third_Party/FreeRTOS/Source/include"
+    "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure"
+    "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2"
+    "Middlewares/Third_Party/CMSIS/RTOS2/Include"
+    "Middlewares/Third_Party/gingoduino/src"
+    "Core/ThreadSafe"
+)
+
+configure_file("${CMAKE_SOURCE_DIR}/STM32H533CEUX_FLASH.ld" "${CMAKE_BINARY_DIR}" COPYONLY)
+
+set_target_properties(${BUILD_UNIT_0_NAME} PROPERTIES LINK_DEPENDS "STM32H533CEUX_FLASH.ld")
+

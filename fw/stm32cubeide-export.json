@@ -1,0 +1,918 @@
+{
+  "name": "basic-project",
+  "source_ide": "STM32CubeIDE",
+  "path": "/home/artsin/Dev/uleap-fw/fw",
+  "languages": [
+      "C",
+
+      "CPP"
+  ],
+  "configurations": [
+    {
+      "name": "Debug",
+      "output_filename": "basic-project",
+      "type": "Executable",
+      "toolchain_type": "GCC",
+      "toolchain_prefix": "arm-none-eabi-",
+      "mcu": "STM32H533CEUx",
+      "board": "genericBoard",
+      "sources": [
+        { "path": "Core/Src/app_freertos.c" },
+
+        { "path": "Core/Src/effects.c" },
+
+        { "path": "Core/Src/i2s_audio.c" },
+
+        { "path": "Core/Src/main.c" },
+
+        { "path": "Core/Src/stm32h5xx_hal_msp.c" },
+
+        { "path": "Core/Src/stm32h5xx_hal_timebase_tim.c" },
+
+        { "path": "Core/Src/stm32h5xx_it.c" },
+
+        { "path": "Core/Src/synth_core.c" },
+
+        { "path": "Core/Src/syscalls.c" },
+
+        { "path": "Core/Src/sysmem.c" },
+
+        { "path": "Core/Src/system_stm32h5xx.c" },
+
+        { "path": "Core/Src/utils.c" },
+
+        { "path": "Core/Startup/startup_stm32h533ceux.s" },
+
+        { "path": "Core/ThreadSafe/newlib_lock_glue.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/CommonTables/arm_common_tables.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/CommonTables/arm_const_structs.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_atan2_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_cos_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sin_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sqrt_q31.c" },
+
+        { "path": "Drivers/LEAF/Examples/basic-oscillators.c" },
+
+        { "path": "Drivers/LEAF/leaf/Externals/d_fft_mayer.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-analysis.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-delay.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-distortion.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-dynamics.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-effects.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-electrical.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-envelopes.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-filters.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-instruments.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-math.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-mempool.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-midi.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-oscillators.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-physical.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-reverb.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-sampling.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-tables.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-vocal.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_cortex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_exti.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_gpio.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_icache.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_xspi.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_ll_dlyb.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/croutine.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/list.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/port.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_1.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/queue.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/timers.c" }
+      ],
+      "tools": [
+            {
+              "type": "c_assembler",
+              "options": {
+                      "option.debuglevel": "-g3"                   
+,                      "option.definedsymbols": "-DDEBUG, -DARM_MATH_CM33, -DARM_MATH_DSP, -DARM_MATH_LOOPUNROLL"                   
+,                      "option.includepaths": "-I../Core/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/"                   
+,                      "option.preprocessassembler": "-x assembler-with-cpp"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-g3",
+
+                  "-DDEBUG",
+
+                  "-DARM_MATH_CM33",
+
+                  "-DARM_MATH_DSP",
+
+                  "-DARM_MATH_LOOPUNROLL",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-x",
+
+                  "assembler-with-cpp"
+              ]
+            }
+,            {
+              "type": "c_compiler",
+              "options": {
+                      "option.languagestandard": "-std=gnu11"                   
+,                      "option.debuglevel": "-g3"                   
+,                      "option.definedsymbols": "-DDEBUG, -DUSE_HAL_DRIVER, -DSTM32H533xx, -DSTM32_THREAD_SAFE_STRATEGY=2"                   
+,                      "option.includepaths": "-I../Core/Inc, -I../Drivers/CMSIS/DSP/Include, -I../Drivers/CMSIS/DSP/PrivateInclude, -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf/Inc\", -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf\", -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF\", -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/, -I../Core/ThreadSafe"                   
+,                      "option.optimization.level": "-O0"                   
+,                      "option.ffunction": "-ffunction-sections"                   
+,                      "option.fdata": "-fdata-sections"                   
+,                      "option.warnings.all": "-Wall"                   
+,                      "option.fstackusage": "-fstack-usage"                   
+,                      "option.cyclomaticcomplexity": "-fcyclomatic-complexity"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-std=gnu11",
+
+                  "-g3",
+
+                  "-DDEBUG",
+
+                  "-DUSE_HAL_DRIVER",
+
+                  "-DSTM32H533xx",
+
+                  "-DSTM32_THREAD_SAFE_STRATEGY=2",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/CMSIS/DSP/Include",
+
+                  "-I../Drivers/CMSIS/DSP/PrivateInclude",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf/Inc\"",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf\"",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF\"",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-I../Core/ThreadSafe",
+
+                  "-O0",
+
+                  "-ffunction-sections",
+
+                  "-fdata-sections",
+
+                  "-Wall",
+
+                  "-fstack-usage",
+
+                  "-fcyclomatic-complexity"
+              ]
+            }
+,            {
+              "type": "cpp_compiler",
+              "options": {
+                      "option.languagestandard": "-std=gnu++14"                   
+,                      "option.debuglevel": "-g3"                   
+,                      "option.definedsymbols": "-DDEBUG, -DUSE_HAL_DRIVER, -DSTM32H533xx, -DSTM32_THREAD_SAFE_STRATEGY=2"                   
+,                      "option.includepaths": "-I../Core/Inc, -I../Drivers/CMSIS/DSP/Include, -I../Drivers/CMSIS/DSP/PrivateInclude, -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf/Inc\", -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf\", -I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF\", -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/, -I../Core/ThreadSafe"                   
+,                      "option.optimization.level": "-O0"                   
+,                      "option.ffunction": "-ffunction-sections"                   
+,                      "option.fdata": "-fdata-sections"                   
+,                      "option.noexceptions": "-fno-exceptions"                   
+,                      "option.nortti": "-fno-rtti"                   
+,                      "option.nousecxaatexit": "-fno-use-cxa-atexit"                   
+,                      "option.warnings.all": "-Wall"                   
+,                      "option.fstackusage": "-fstack-usage"                   
+,                      "option.cyclomaticcomplexity": "-fcyclomatic-complexity"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-std=gnu++14",
+
+                  "-g3",
+
+                  "-DDEBUG",
+
+                  "-DUSE_HAL_DRIVER",
+
+                  "-DSTM32H533xx",
+
+                  "-DSTM32_THREAD_SAFE_STRATEGY=2",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/CMSIS/DSP/Include",
+
+                  "-I../Drivers/CMSIS/DSP/PrivateInclude",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf/Inc\"",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF/leaf\"",
+
+                  "-I\"/home/artsin/Dev/uleap-fw/fw/Drivers/LEAF\"",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-I../Core/ThreadSafe",
+
+                  "-O0",
+
+                  "-ffunction-sections",
+
+                  "-fdata-sections",
+
+                  "-fno-exceptions",
+
+                  "-fno-rtti",
+
+                  "-fno-use-cxa-atexit",
+
+                  "-Wall",
+
+                  "-fstack-usage",
+
+                  "-fcyclomatic-complexity"
+              ]
+            }
+,            {
+              "type": "c_linker",
+              "options": {
+                      "option.script": "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\""                   
+,                      "option.systemcalls": "--specs=nosys.specs"                   
+,                      "option.map": "-Wl,-Map=\"basic-project.map\""                   
+,                      "option.gcsections": "-Wl,--gc-sections"                   
+,                      "option.static": "-static"                   
+,                      "option.generate.secure.lib": "-Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o"                   
+,                      "option.libmath": "-Wl,--start-group -lc -lm -Wl,--end-group"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\"",
+
+                  "--specs=nosys.specs",
+
+                  "-Wl,-Map=\"basic-project.map\"",
+
+                  "-Wl,--gc-sections",
+
+                  "-static"
+              ]
+            }
+,            {
+              "type": "cpp_linker",
+              "options": {
+                      "option.script": "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\""                   
+,                      "option.systemcalls": "com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.systemcalls.value.minimalimplementation"                   
+,                      "option.map": "-Wl,-Map=\"basic-project.map\""                   
+,                      "option.gcsections": "-Wl,--gc-sections"                   
+,                      "option.static": "-static"                   
+,                      "option.generate.secure.lib": "-Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o"                   
+,                      "option.libmath": "-Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\"",
+
+                  "-Wl,-Map=\"basic-project.map\"",
+
+                  "-Wl,--gc-sections",
+
+                  "-static"
+              ]
+            }
+,            {
+              "type": "c_archiver",
+              "options": {
+                      "option.replace": "-r"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-r"
+              ]
+            }
+      ]
+    },
+    {
+      "name": "Release",
+      "output_filename": "basic-project",
+      "type": "Executable",
+      "toolchain_type": "GCC",
+      "toolchain_prefix": "arm-none-eabi-",
+      "mcu": "STM32H533CEUx",
+      "board": "genericBoard",
+      "sources": [
+        { "path": "Core/Src/app_freertos.c" },
+
+        { "path": "Core/Src/effects.c" },
+
+        { "path": "Core/Src/i2s_audio.c" },
+
+        { "path": "Core/Src/main.c" },
+
+        { "path": "Core/Src/stm32h5xx_hal_msp.c" },
+
+        { "path": "Core/Src/stm32h5xx_hal_timebase_tim.c" },
+
+        { "path": "Core/Src/stm32h5xx_it.c" },
+
+        { "path": "Core/Src/synth_core.c" },
+
+        { "path": "Core/Src/syscalls.c" },
+
+        { "path": "Core/Src/sysmem.c" },
+
+        { "path": "Core/Src/system_stm32h5xx.c" },
+
+        { "path": "Core/Src/utils.c" },
+
+        { "path": "Core/Startup/startup_stm32h533ceux.s" },
+
+        { "path": "Core/ThreadSafe/newlib_lock_glue.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/CommonTables/arm_common_tables.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/CommonTables/arm_const_structs.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_atan2_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_cos_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sin_f32.c" },
+
+        { "path": "Drivers/CMSIS/DSP/Source/FastMathFunctions/arm_sqrt_q31.c" },
+
+        { "path": "Drivers/LEAF/Examples/basic-oscillators.c" },
+
+        { "path": "Drivers/LEAF/leaf/Externals/d_fft_mayer.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-analysis.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-delay.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-distortion.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-dynamics.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-effects.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-electrical.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-envelopes.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-filters.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-instruments.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-math.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-mempool.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-midi.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-oscillators.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-physical.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-reverb.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-sampling.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-tables.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf-vocal.c" },
+
+        { "path": "Drivers/LEAF/leaf/Src/leaf.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_cortex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_exti.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_gpio.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_i2s_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_icache.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_pwr_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_rcc_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_spi_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_tim_ex.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_xspi.c" },
+
+        { "path": "Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_ll_dlyb.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/croutine.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/list.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/port.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_1.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/queue.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" },
+
+        { "path": "Middlewares/Third_Party/FreeRTOS/Source/timers.c" }
+      ],
+      "tools": [
+            {
+              "type": "c_assembler",
+              "options": {
+                      "option.includepaths": "-I../Core/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/"                   
+,                      "option.preprocessassembler": "-x assembler-with-cpp"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-x",
+
+                  "assembler-with-cpp"
+              ]
+            }
+,            {
+              "type": "c_compiler",
+              "options": {
+                      "option.languagestandard": "-std=gnu11"                   
+,                      "option.definedsymbols": "-DUSE_HAL_DRIVER, -DSTM32H533xx, -DSTM32_THREAD_SAFE_STRATEGY=2"                   
+,                      "option.includepaths": "-I../Core/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/, -I../Core/ThreadSafe"                   
+,                      "option.optimization.level": "-Os"                   
+,                      "option.ffunction": "-ffunction-sections"                   
+,                      "option.fdata": "-fdata-sections"                   
+,                      "option.warnings.all": "-Wall"                   
+,                      "option.fstackusage": "-fstack-usage"                   
+,                      "option.cyclomaticcomplexity": "-fcyclomatic-complexity"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-std=gnu11",
+
+                  "-DUSE_HAL_DRIVER",
+
+                  "-DSTM32H533xx",
+
+                  "-DSTM32_THREAD_SAFE_STRATEGY=2",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-I../Core/ThreadSafe",
+
+                  "-Os",
+
+                  "-ffunction-sections",
+
+                  "-fdata-sections",
+
+                  "-Wall",
+
+                  "-fstack-usage",
+
+                  "-fcyclomatic-complexity"
+              ]
+            }
+,            {
+              "type": "cpp_compiler",
+              "options": {
+                      "option.languagestandard": "-std=gnu++14"                   
+,                      "option.definedsymbols": "-DUSE_HAL_DRIVER, -DSTM32H533xx, -DSTM32_THREAD_SAFE_STRATEGY=2"                   
+,                      "option.includepaths": "-I../Core/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc, -I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy, -I../Drivers/CMSIS/Device/ST/STM32H5xx/Include, -I../Drivers/CMSIS/Include, -I../Middlewares/Third_Party/FreeRTOS/Source/include/, -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/, -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/, -I../Middlewares/Third_Party/CMSIS/RTOS2/Include/, -I../Core/ThreadSafe"                   
+,                      "option.optimization.level": "-Os"                   
+,                      "option.ffunction": "-ffunction-sections"                   
+,                      "option.fdata": "-fdata-sections"                   
+,                      "option.noexceptions": "-fno-exceptions"                   
+,                      "option.nortti": "-fno-rtti"                   
+,                      "option.nousecxaatexit": "-fno-use-cxa-atexit"                   
+,                      "option.warnings.all": "-Wall"                   
+,                      "option.fstackusage": "-fstack-usage"                   
+,                      "option.cyclomaticcomplexity": "-fcyclomatic-complexity"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-std=gnu++14",
+
+                  "-DUSE_HAL_DRIVER",
+
+                  "-DSTM32H533xx",
+
+                  "-DSTM32_THREAD_SAFE_STRATEGY=2",
+
+                  "-I../Core/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc",
+
+                  "-I../Drivers/STM32H5xx_HAL_Driver/Inc/Legacy",
+
+                  "-I../Drivers/CMSIS/Device/ST/STM32H5xx/Include",
+
+                  "-I../Drivers/CMSIS/Include",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/include/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/",
+
+                  "-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/",
+
+                  "-I../Middlewares/Third_Party/CMSIS/RTOS2/Include/",
+
+                  "-I../Core/ThreadSafe",
+
+                  "-Os",
+
+                  "-ffunction-sections",
+
+                  "-fdata-sections",
+
+                  "-fno-exceptions",
+
+                  "-fno-rtti",
+
+                  "-fno-use-cxa-atexit",
+
+                  "-Wall",
+
+                  "-fstack-usage",
+
+                  "-fcyclomatic-complexity"
+              ]
+            }
+,            {
+              "type": "c_linker",
+              "options": {
+                      "option.script": "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\""                   
+,                      "option.systemcalls": "--specs=nosys.specs"                   
+,                      "option.map": "-Wl,-Map=\"basic-project.map\""                   
+,                      "option.gcsections": "-Wl,--gc-sections"                   
+,                      "option.static": "-static"                   
+,                      "option.generate.secure.lib": "-Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o"                   
+,                      "option.libmath": "-Wl,--start-group -lc -lm -Wl,--end-group"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\"",
+
+                  "--specs=nosys.specs",
+
+                  "-Wl,-Map=\"basic-project.map\"",
+
+                  "-Wl,--gc-sections",
+
+                  "-static"
+              ]
+            }
+,            {
+              "type": "cpp_linker",
+              "options": {
+                      "option.script": "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\""                   
+,                      "option.systemcalls": "com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.systemcalls.value.minimalimplementation"                   
+,                      "option.map": "-Wl,-Map=\"basic-project.map\""                   
+,                      "option.gcsections": "-Wl,--gc-sections"                   
+,                      "option.static": "-static"                   
+,                      "option.generate.secure.lib": "-Wl,--cmse-implib -Wl,--out-implib=./secure_nsclib.o"                   
+,                      "option.libmath": "-Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-T\"/home/artsin/Dev/uleap-fw/fw/STM32H533CEUX_FLASH.ld\"",
+
+                  "-Wl,-Map=\"basic-project.map\"",
+
+                  "-Wl,--gc-sections",
+
+                  "-static"
+              ]
+            }
+,            {
+              "type": "c_archiver",
+              "options": {
+                      "option.replace": "-r"                   
+              },
+
+              
+              "flags": [
+                  "-mfpu=fpv5-sp-d16",
+
+                  "-mfloat-abi=hard",
+
+                  "-mthumb",
+
+                  "--specs=nano.specs",
+
+                  "-mcpu=cortex-m33",
+
+                  "-r"
+              ]
+            }
+      ]
+    }
+  ]
+}
