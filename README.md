@@ -10,7 +10,7 @@ Target MCU: **STM32H533CEU6** (Cortex-M33).
 Install the following on your host system (Ubuntu/Debian):
 
 ```
-sudo apt install gcc-arm-none-eabi cmake ninja-build stlink-tools
+sudo apt install gcc-arm-none-eabi cmake ninja-build
 ```
 
 | Tool | Purpose | Minimum version |
@@ -18,12 +18,15 @@ sudo apt install gcc-arm-none-eabi cmake ninja-build stlink-tools
 | `arm-none-eabi-gcc` | Cross-compiler for Cortex-M | 12+ |
 | `cmake` | Build system generator | 3.20 |
 | `ninja` | Build driver used by the CMake presets | 1.10+ |
-| `stlink-tools` (`st-flash`, `st-info`) | Flashing via ST-LINK | 1.7+ |
+| [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) | Flashing via ST-LINK (`STM32_Programmer_CLI`) | 2.15+ |
 
-Alternative flashing tools (use whichever you have):
+STM32CubeProgrammer is not in apt — download the installer from ST. After
+installation, either add its `bin/` directory to `PATH`, or point CMake at it
+with `-DSTM32_PROGRAMMER_CLI=<full path>` when configuring. The default search
+locations are:
 
-- [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) — `STM32_Programmer_CLI`
-- [OpenOCD](https://openocd.org/) 0.12+ with STM32H5 support
+- `$HOME/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin`
+- `/opt/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin`
 
 ## Build
 
@@ -45,8 +48,8 @@ cmake --build build/Debug -j$(nproc)
 Swap `Debug` → `Release` for the optimized preset. Output artifacts land in
 `fw/build/<preset>/`:
 
-- `basic-project.elf` — ELF binary with debug symbols
-- `basic-project.map` — linker map
+- `firmware.elf` — ELF binary with debug symbols
+- `firmware.map` — linker map
 - `compile_commands.json` — for clangd / IDE indexing
 
 ## Clean
@@ -65,20 +68,28 @@ rm -rf build/Debug
 
 ## Flash
 
-Convert the ELF to a raw binary and flash over ST-LINK:
+The build system exposes a `flash` target that drives `STM32_Programmer_CLI`
+over SWD. It rebuilds the ELF first if needed:
 
 ```
-arm-none-eabi-objcopy -O binary build/Debug/basic-project.elf build/Debug/basic-project.bin
-st-flash --reset write build/Debug/basic-project.bin 0x08000000
+cmake --build build/Debug --target flash
 ```
 
-The STM32H533 flash base address is `0x08000000`.
-
-Using STM32CubeProgrammer instead:
+If CMake reports *"STM32_Programmer_CLI not found — 'flash' target disabled"*
+at configure time, either add the CubeProgrammer `bin/` to `PATH` or re-run the
+configure step with an explicit path:
 
 ```
-STM32_Programmer_CLI -c port=SWD -w build/Debug/basic-project.elf -rst
+cmake --preset Debug -DSTM32_PROGRAMMER_CLI=$HOME/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI
 ```
+
+To flash manually (without the target):
+
+```
+STM32_Programmer_CLI -c port=SWD -w build/Debug/firmware.elf -rst
+```
+
+STM32H533 flash base address is `0x08000000`.
 
 ## Project layout
 
