@@ -16,7 +16,7 @@
                 "${userHome}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.debug.openocd_2.3.200.202510310951/resources/openocd/st_scripts"
             ],
             "configFiles": [
-                "interface/stlink.cfg",
+                "interface/stlink-dap.cfg",
                 "target/stm32h5x.cfg"
             ],
             "rtos": "FreeRTOS",
@@ -35,7 +35,7 @@
                 "${userHome}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.debug.openocd_2.3.200.202510310951/resources/openocd/st_scripts"
             ],
             "configFiles": [
-                "interface/stlink.cfg",
+                "interface/stlink-dap.cfg",
                 "target/stm32h5x.cfg"
             ],
             "rtos": "FreeRTOS"

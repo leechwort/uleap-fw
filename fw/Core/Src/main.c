@@ -86,7 +86,7 @@ int main(void)
   /* Small power-on delay: ensures PSRAM, DAC, and external oscillator have
    * settled before any peripheral init. Critical for standalone (non-debug)
    * cold-start reliability. */
-  for (volatile uint32_t i = 0; i < 500000; i++) { __NOP(); }
+  //for (volatile uint32_t i = 0; i < 500000; i++) { __NOP(); }
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
