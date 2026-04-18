@@ -60,3 +60,37 @@ else()
   message(STATUS "STM32_Programmer_CLI not found — 'flash' target disabled. "
                  "Set -DSTM32_PROGRAMMER_CLI=<path> or add it to PATH.")
 endif()
+
+# Run target — flashes via OpenOCD, enables semihosting, and streams target
+# stdout (printf) to the host terminal. Requires the firmware to be built
+# with -DUSE_SEMIHOSTING (on by default for the Debug preset). Stop with Ctrl-C.
+file(GLOB _OPENOCD_BIN_HINTS
+  "$ENV{HOME}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.openocd.linux64_*/tools/bin")
+file(GLOB _OPENOCD_SCRIPTS_HINTS
+  "$ENV{HOME}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.debug.openocd_*/resources/openocd/st_scripts")
+
+find_program(OPENOCD openocd HINTS ${_OPENOCD_BIN_HINTS})
+
+if(_OPENOCD_SCRIPTS_HINTS)
+  list(GET _OPENOCD_SCRIPTS_HINTS 0 OPENOCD_SCRIPTS_DIR)
+endif()
+
+if(OPENOCD AND OPENOCD_SCRIPTS_DIR)
+  add_custom_target(run
+    COMMAND ${OPENOCD}
+      -s ${OPENOCD_SCRIPTS_DIR}
+      -f interface/stlink-dap.cfg
+      -f target/stm32h5x.cfg
+      -c "init"
+      -c "arm semihosting enable"
+      -c "program $<TARGET_FILE:${BUILD_UNIT_0_NAME}> verify"
+      -c "reset run"
+    DEPENDS ${BUILD_UNIT_0_NAME}
+    COMMENT "Flashing ${BUILD_UNIT_0_NAME}.elf via OpenOCD and streaming semihosting output (Ctrl-C to stop)"
+    USES_TERMINAL
+    VERBATIM
+  )
+else()
+  message(STATUS "OpenOCD or ST scripts dir not found — 'run' target disabled. "
+                 "Expected paths under $ENV{HOME}/STM32CubeIDE/plugins/.")
+endif()

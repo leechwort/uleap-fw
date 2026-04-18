@@ -17,6 +17,7 @@ target_sources(${BUILD_UNIT_0_NAME} PRIVATE
     "Core/Src/effects.c"
     "Core/Src/i2s_audio.c"
     "Core/Src/main.c"
+    "Core/Src/semihosting.c"
     "Core/Src/sequencer.cpp"
     "Core/Src/stm32h5xx_hal_msp.c"
     "Core/Src/stm32h5xx_hal_timebase_tim.c"

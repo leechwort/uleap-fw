@@ -44,6 +44,13 @@
             "command": "cmake --build build/Debug --target flash",
             "options": { "cwd": "${workspaceFolder}/fw" },
             "problemMatcher": []
+        },
+        {
+            "label": "Run (semihosting)",
+            "type": "shell",
+            "command": "cmake --build build/Debug --target run",
+            "options": { "cwd": "${workspaceFolder}/fw" },
+            "problemMatcher": []
         }
     ]
 }

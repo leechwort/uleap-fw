@@ -22,9 +22,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
 #include "utils.h"
 #include "synth_core.h"
 #include "sequencer.h"
+#include "i2s_audio.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -117,27 +119,53 @@ int main(void)
   MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
 
+  printf("\n=== uleap-fw boot ===\n");
+  printf("MCU: STM32H533CEU6, SYSCLK=%lu Hz\n", HAL_RCC_GetSysClockFreq());
+
   // Verify FPU (CPACR) and CMSIS-DSP fast trig are working
+  printf("[test] DSP/FPU...\n");
   Test_DSP_FPU();
+  printf("[test] DSP/FPU OK\n");
 
   // Test PSRAM connection at startup
+  printf("[test] PSRAM connection...\n");
   int psram_result = Test_PSRAM_Connection();
   if (psram_result < 0) {
-    // PSRAM test failed - you can add error handling here
     // Error codes: -1=reset fail, -2=id cmd fail, -3=id read fail, -4=wrong id, -5=write fail, -6=read fail, -7=data mismatch
+    printf("[test] PSRAM FAILED (code=%d)\n", psram_result);
     Error_Handler();
   }
+  printf("[test] PSRAM OK\n");
 
   // Initialize PSRAM in memory-mapped mode.
+  printf("[init] PSRAM memory-mapped mode...\n");
   if (PSRAM_MemoryMapped_Init() != 1) {
+    printf("[init] PSRAM memory-mapped FAILED\n");
     Error_Handler();
   }
+  printf("[init] PSRAM memory-mapped OK\n");
+
+  // Blocking I2S sanity check: unmute DAC and emit a 440Hz sine for ~1s.
+  // Runs before the RTOS starts so nothing else touches the I2S bus.
+  printf("[test] I2S sine (440Hz, ~1s blocking)...\n");
+  PCM5102A_Init(&hi2s1);
+  for (uint32_t i = 0; i < 750; i++) {
+    if (Test_I2S_SineWave(&hi2s1) != HAL_OK) {
+      printf("[test] I2S transmit FAILED at iter %lu\n", i);
+      Error_Handler();
+    }
+  }
+  printf("[test] I2S sine OK\n");
 
   // Initialize LEAF audio library
+  printf("[init] Synth...\n");
   Synth_Init();
+  printf("[init] Sequencer...\n");
   Sequencer_Init();
 
   /* USER CODE END 2 */
+
+  printf("[rtos] starting FreeRTOS scheduler\n");
 
   /* Init scheduler */
   osKernelInitialize();

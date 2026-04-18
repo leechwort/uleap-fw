@@ -91,6 +91,40 @@ STM32_Programmer_CLI -c port=SWD -w build/Debug/firmware.elf -rst
 
 STM32H533 flash base address is `0x08000000`.
 
+## Run with semihosting printf
+
+The Debug preset is built with `-DUSE_SEMIHOSTING`, which overrides `_write`
+to route `printf()` (and anything else that ends up on stdout) through the
+ARM semihosting ABI. OpenOCD catches the semihosting trap and writes the
+bytes to its own stdout — so you get firmware log output streamed directly
+into the terminal that launched the build.
+
+```
+cmake --build build/Debug --target run
+```
+
+This target flashes `firmware.elf` via OpenOCD, enables semihosting, resets
+the target, and then blocks — streaming firmware output until you stop it
+with `Ctrl-C`. The ST-LINK must stay plugged in the whole time; semihosting
+only works while a debug probe is attached.
+
+Notes and caveats:
+
+- Each `printf` halts the core briefly while OpenOCD reads the buffer.
+  Fine for startup traces and occasional diagnostics, too slow for anything
+  in an audio-rate loop.
+- `_write` checks `DHCSR.C_DEBUGEN` and becomes a silent no-op when no
+  debugger is attached, so standalone (power-only) boots do not HardFault.
+  Release builds omit `USE_SEMIHOSTING` entirely and fall back to the weak
+  `_write` stub in `Core/Src/syscalls.c`.
+- The `run` target relies on ST's OpenOCD bundle shipped with STM32CubeIDE
+  (stock OpenOCD from apt lacks STM32H5 support). If CMake reports *"OpenOCD
+  or ST scripts dir not found — 'run' target disabled"* at configure time,
+  install STM32CubeIDE or adjust the glob hints in `fw/CMakeLists.txt`.
+- `flash` (via `STM32_Programmer_CLI`) and `run` (via OpenOCD) are
+  alternatives — use `flash` for a fire-and-forget programming cycle, `run`
+  when you want to see `printf` output.
+
 ## Debug in VS Code
 
 The repo ships `.vscode/` with `launch.json`, `tasks.json`, `settings.json`, and
@@ -136,6 +170,7 @@ Run via **Terminal → Run Task…** or `Ctrl+Shift+B` for the default build:
 | `Build Release` | Build the Release preset |
 | `Clean Debug` | Remove build artifacts (keeps cache) |
 | `Flash` | Build + flash via `STM32_Programmer_CLI` |
+| `Run (semihosting)` | Build + flash via OpenOCD and stream `printf` output |
 
 ## Project layout
 
