@@ -7,6 +7,7 @@
 
 #include "i2s_audio.h"
 #include "main.h"
+#include "leaf.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -81,11 +82,63 @@ HAL_StatusTypeDef Test_I2S_TriangleWave(I2S_HandleTypeDef *hi2s)
 HAL_StatusTypeDef Test_I2S_SineWave(I2S_HandleTypeDef *hi2s)
 {
     HAL_StatusTypeDef status;
-    
+
     // Transmit sine wave
     status = HAL_I2S_Transmit(hi2s, (uint16_t*)sine_wave_440hz_48k, sine_wave_440hz_48k_size, 1000);
-    
+
     return status;
+}
+
+/**
+ * @brief Test LEAF melody - generate a simple tune before FreeRTOS
+ */
+void Test_LEAF_Melody(I2S_HandleTypeDef *hi2s)
+{
+    /* LEAF setup */
+    char mempool[10000];
+    LEAF leaf;
+    LEAF_init(&leaf, 44000, mempool, sizeof(mempool), NULL);
+
+    /* Create oscillator */
+    tCycle *osc;
+    tCycle_init(&osc, &leaf);
+
+    /* Create ADSR envelope */
+    tHybridADSR *env;
+    tHybridADSR_init(&env, 5.0f, 80.0f, 0.7f, 150.0f, &leaf);
+
+    /* Melody: simple notes */
+    float notes[] = {440.0f, 494.0f, 523.3f, 587.3f};  /* A4, B4, C5, D5 */
+    uint16_t buffer[4410];  /* 100ms at 44kHz */
+
+    for (int note_idx = 0; note_idx < 4; note_idx++) {
+        /* Set frequency and trigger note */
+        tCycle_setFreq(osc, notes[note_idx]);
+        tHybridADSR_on(env, 100.0f / 127.0f);
+
+        /* Generate 100ms of audio */
+        for (int i = 0; i < 4410; i++) {
+            float env_out = tHybridADSR_tick(env);
+            float osc_out = tCycle_tick(osc);
+            float sample = osc_out * env_out;
+            buffer[i] = (uint16_t)(sample * 32767.0f * 0.5f);
+        }
+
+        /* Send to I2S */
+        HAL_I2S_Transmit(hi2s, buffer, 4410, 1000);
+
+        /* Release note */
+        tHybridADSR_off(env);
+
+        /* Small gap between notes */
+        uint16_t silence[1102];  /* 25ms silence */
+        for (int i = 0; i < 1102; i++) {
+            float env_out = tHybridADSR_tick(env);
+            float sample = env_out * 0.0f;
+            silence[i] = (uint16_t)(sample * 32767.0f * 0.5f);
+        }
+        HAL_I2S_Transmit(hi2s, silence, 1102, 1000);
+    }
 }
 
 /**

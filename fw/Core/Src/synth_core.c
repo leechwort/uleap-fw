@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 #include "cmsis_os2.h"
 
 /* ---------------------------------------------------------------------------
@@ -91,6 +92,11 @@ void I2S_TxCpltCallback(I2S_HandleTypeDef *hi2s)
  * --------------------------------------------------------------------------*/
 void Synth_Init(void)
 {
+    /* Stop any previous I2S transfers (from blocking tests) */
+    HAL_I2S_DMAStop(&hi2s1);
+    //HAL_I2S_DMAStop(&hi2s1);
+    HAL_Delay(10);
+
     LEAF_init(&leaf, SAMPLERATE, mempool, LEAF_MEMPOOL_SIZE, &rnd_func);
 
     for (int v = 0; v < MAX_POLYPHONY; v++) {
@@ -141,6 +147,7 @@ void Synth_Task(void *argument)
         {
             if (evt.velocity > 0 && evt.note_count > 0)
             {
+                printf("[SYNTH] Note ON: freq=%.1f Hz, vel=%d\n", evt.frequencies[0], evt.velocity);
                 osc_count = (evt.note_count < MAX_POLYPHONY)
                             ? evt.note_count : MAX_POLYPHONY;
                 for (uint8_t v = 0; v < osc_count; v++)
@@ -149,6 +156,7 @@ void Synth_Task(void *argument)
             }
             else
             {
+                printf("[SYNTH] Note OFF\n");
                 tHybridADSR_off(env);
             }
         }

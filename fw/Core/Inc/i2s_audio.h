@@ -78,6 +78,12 @@ HAL_StatusTypeDef Test_I2S_TriangleWave(I2S_HandleTypeDef *hi2s);
 HAL_StatusTypeDef Test_I2S_SineWave(I2S_HandleTypeDef *hi2s);
 
 /**
+ * @brief Test LEAF melody generator before FreeRTOS
+ * @param hi2s Pointer to I2S handle
+ */
+void Test_LEAF_Melody(I2S_HandleTypeDef *hi2s);
+
+/**
  * @brief Start continuous I2S audio playback using DMA
  * @param hi2s Pointer to I2S handle
  * @param buffer Audio buffer (stereo samples)

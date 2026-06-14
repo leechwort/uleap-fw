@@ -157,6 +157,11 @@ int main(void)
   }
   printf("[test] I2S sine OK\n");
 
+  // Test LEAF oscillator before FreeRTOS
+  printf("[test] LEAF melody test...\n");
+  Test_LEAF_Melody(&hi2s1);
+  printf("[test] LEAF melody OK\n");
+
   // Initialize LEAF audio library
   printf("[init] Synth...\n");
   Synth_Init();
